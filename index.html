@@ -305,20 +305,24 @@ footer{border-top:3px solid var(--pop);padding:52px clamp(20px,4vw,56px) 28px;ba
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 32px}
 .chip{padding:10px 20px;border:1.5px solid var(--ink);border-radius:100px;font-weight:700;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;transition:.2s}
 .chip:hover{transform:translateY(-2px)}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.gal{column-width:270px;column-gap:16px}
-.gt{position:relative;display:block;width:100%;margin:0 0 16px;break-inside:avoid;border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden;cursor:pointer;background:var(--bg2);animation:gin .5s var(--ease) both;transition:transform .25s var(--ease),box-shadow .25s}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;align-items:stretch}
+.gt{position:relative;display:flex;flex-direction:column;width:100%;margin:0;border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden;cursor:pointer;background:var(--bg);animation:gin .4s var(--ease) both;transition:transform .25s var(--ease),box-shadow .25s}
 .gt:hover,.gt:focus-visible{transform:translateY(-5px);box-shadow:0 22px 44px rgba(23,17,13,.16)}
-@keyframes gin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.gt img,.gt video{width:100%;height:100%;object-fit:cover;display:block}
-.gt figcaption{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(251,247,239,.95);border-radius:16px;padding:10px 14px;font-size:14px;display:flex;flex-direction:column}
-.gtag{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pt)}
-.gdesc{font-size:11.5px;color:var(--dim);margin-top:3px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pb{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:13px}
-.lb{position:fixed;inset:0;z-index:2100;background:rgba(251,247,239,.97);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:70px 76px 96px}
-.lb-stage{width:min(1100px,100%);display:flex;justify-content:center}
-.lb-stage img,.lb-stage video{max-width:100%;max-height:calc(100vh - 220px);border-radius:var(--r)}
-.lb-stage iframe{width:100%;aspect-ratio:16/9;max-height:calc(100vh - 220px);border:0;border-radius:var(--r)}
-.lb-cap{font-weight:700;font-size:13px;letter-spacing:.04em;text-align:center;max-width:800px}
+@keyframes gin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.gt-m{position:relative;width:100%;aspect-ratio:4/3;background:var(--bg2);overflow:hidden;flex-shrink:0}
+.gt-m img,.gt-m video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+.gt:hover .gt-m img{transform:scale(1.04)}
+.gt figcaption{padding:14px 16px 16px;font-size:14.5px;display:flex;flex-direction:column;gap:4px;flex:1;border-top:1px solid rgba(23,17,13,.1);background:var(--bg)}
+.gtag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pt)}
+.gdesc{font-size:12px;color:var(--dim);margin-top:2px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pb{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink);box-shadow:0 6px 16px rgba(23,17,13,.18);display:grid;place-items:center;font-size:13px}
+.lb{position:fixed;inset:0;z-index:2100;background:rgba(251,247,239,.97);display:flex;align-items:center;justify-content:flex-start;flex-direction:column;gap:12px;padding:56px 76px 32px;overflow-y:auto}
+.lb-stage{width:min(1100px,100%);margin-top:auto;display:flex;justify-content:center;align-items:center;flex-shrink:0}
+.lb-stage img,.lb-stage video{max-width:100%;max-height:calc(100vh - 260px);width:auto;height:auto;object-fit:contain;border-radius:var(--r)}
+.lb-stage iframe.lb-yt{width:100%;aspect-ratio:16/9;max-height:calc(100vh - 250px);border:0;border-radius:var(--r);background:#000}
+.lb-fb{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:90vw;margin:auto}
+.lb-fb iframe{width:min(320px,84vw);aspect-ratio:9/16;height:auto;max-height:calc(100vh - 360px);border:0;border-radius:16px;background:var(--bg2) center/cover no-repeat;box-shadow:0 20px 50px rgba(23,17,13,.2)}
+.lb-cap{font-weight:700;font-size:13px;letter-spacing:.04em;text-align:center;max-width:800px;margin-bottom:auto}
 .acc-banner{background:var(--bg2);border:1.5px solid var(--ink);border-radius:var(--r);padding:clamp(22px,3.5vw,36px);margin:24px 0 28px;display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center}
 .acc-badge{display:inline-block;padding:4px 12px;background:var(--lime);color:var(--on-lime);border:1.5px solid var(--ink);border-radius:100px;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
 .acc-lead{font-size:clamp(13.5px,1.4vw,15.5px);color:var(--dim);line-height:1.55;margin-top:6px}
@@ -329,6 +333,7 @@ footer{border-top:3px solid var(--pop);padding:52px clamp(20px,4vw,56px) 28px;ba
 @media(max-width:860px){.acc-banner{grid-template-columns:1fr;gap:18px}}
 .xb{position:absolute;width:50px;height:50px;border-radius:50%;border:1.5px solid var(--ink);background:var(--lime);color:var(--on-lime);font-size:18px;font-weight:700;display:grid;place-items:center;z-index:3}
 .xb:hover{background:var(--pop)}
+.lb-x,.lb-p,.lb-nx{position:fixed}
 .lb-x{top:16px;right:16px}.lb-p,.lb-nx{top:50%;margin-top:-25px}.lb-p{left:14px}.lb-nx{right:14px}
 .tcm{position:fixed;inset:0;z-index:2200;background:rgba(23,17,13,.55);display:grid;place-items:center;padding:18px}
 .tcm-box{background:var(--bg);border:1.5px solid var(--ink);border-radius:var(--r);max-width:760px;width:100%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
@@ -344,7 +349,7 @@ footer{border-top:3px solid var(--pop);padding:52px clamp(20px,4vw,56px) 28px;ba
 .hero-bg::after{background:rgba(251,247,239,.14)}
 .hero-in>div:first-child{background:rgba(251,247,239,.84);backdrop-filter:blur(6px);padding:26px;border-radius:26px}
 .aud,.stats,.ind-grid{grid-template-columns:1fr 1fr}.crew{grid-template-columns:1fr 1fr}
-.ct-grid{gap:44px}.ft-top{grid-template-columns:1fr 1fr}.lb{padding:70px 20px 100px}
+.ct-grid{gap:44px}.ft-top{grid-template-columns:1fr 1fr}.lb{padding:68px 20px 88px}
 }
 @media(max-width:920px){
 .nav-links,.nav>.btn{display:none}.hamburger{display:flex}
@@ -884,7 +889,7 @@ var im=new Image();im.onload=im.onerror=start;im.src=H0[0];setTimeout(start,1800
 
 /* client logo loop */
 var ct=$('ct');Array.prototype.slice.call(ct.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');var a=k.querySelector('a');if(a)a.setAttribute('tabindex','-1');ct.appendChild(k)});
-['fp'].forEach(function(i){var e=$(i);e.src='images/Founder.jpg';e.hidden=false});
+['fp'].forEach(function(i){var e=$(i);if(e){e.src='images/Founder.jpg';e.hidden=false}});
 
 /* contact form */
 var cf=$('cf'),cfb=$('cf-btn'),cfm=$('cf-msg'),cfwa=$('cf-wa');
@@ -913,18 +918,18 @@ cf.addEventListener('submit',async function(e){
 
 /* views: home / portfolio */
 var home=$('home'),pfv=$('portfolio')||$('pfv');
-function showView(p){home.hidden=p;pfv.hidden=!p;document.title=p?'Portfolio — Innerloop Atelier':'Innerloop Atelier — One Partner. Brand to Build.'}
+function showView(p){home.hidden=p;pfv.hidden=!p;document.title=p?'Portfolio — Innerloop Atelier':'Innerloop Atelier — One Partner. Brand to Build.';onScroll()}
 function go(id,push){
-  var p=id==='portfolio';if(p===home.hidden){}else showView(p);
+  var p=id==='portfolio';if(p!==home.hidden)showView(p);
   if(push)history.pushState(null,'','#'+id);
-  if(p){scrollTo(0,0);return}
+  if(p){scrollTo({top:0,behavior:'instant'});onScroll();return}
   var t=$(id);requestAnimationFrame(function(){if(t)scrollTo({top:t.getBoundingClientRect().top+pageYOffset-84,behavior:'smooth'})});
 }
 document.addEventListener('click',function(e){
   var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);
   if(!id||(id!=='portfolio'&&!$(id)))return;e.preventDefault();go(id,true)});
 addEventListener('popstate',function(){go(location.hash.slice(1)||'hero',false)});
-if(location.hash==='#portfolio')showView(true);
+if(location.hash==='#portfolio'){showView(true);scrollTo({top:0,behavior:'instant'})}
 
 /* gallery */
 var AS=['4/5','4/3','16/9','1/1'],GAL=[
@@ -941,7 +946,7 @@ add('Interior','Interior Space Planning','images/Interior Design',7);
 
 /* Innerloop Accessories collection */
 GAL.push(
-{k:'v',c:'Accessories',t:'Key Box — Luxury Handover Presentation Suite',a:'4/5',fb:'https://www.facebook.com/reel/1092184407185171/',embed:'<iframe src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1092184407185171%2F&show_text=false&width=267&t=0" width="267" height="476" style="border:none;overflow:hidden;border-radius:12px;background:#000" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>',src:'images/accessories-key-box.jpg',d:'Handcrafted solid walnut property handover presentation box with laser-carved monogram & charcoal velvet lining.',prop:'Transforms apartment and villa handovers into a ceremony. Provides luxury real estate developers with an enduring physical artifact that honors buyers and secures client referrals.'},
+{k:'v',c:'Accessories',t:'Key Box — Luxury Handover Presentation Suite',a:'16/9',fb:'https://www.facebook.com/reel/1092184407185171/',src:'images/accessories-key-box.jpg',d:'Handcrafted solid walnut property handover presentation box with laser-carved monogram & charcoal velvet lining.',prop:'Transforms apartment and villa handovers into a ceremony. Provides luxury real estate developers with an enduring physical artifact that honors buyers and secures client referrals.'},
 {k:'p',c:'Accessories',t:'Executive Architectural Desk Calendar',a:'4/3',src:'images/accessories-calendar.jpg',d:'Thick letterpress cotton cards set in a solid handcrafted walnut wood block.',prop:'Daily C-suite visibility with architectural minimalism. Replaces generic throwaway calendars with an enduring desk sculpture.'},
 {k:'p',c:'Accessories',t:'Corporate Gift Pack with Notebook Bottle Pen',a:'4/3',src:'images/accessories-gift-pack.jpg',d:'Debossed leather notebook, matte vacuum thermal bottle & precision metal pen in custom rigid unboxing box.',prop:'Turnkey corporate gifting designed for VIP stakeholders and foreign delegates. Delivers a tactile unboxing experience that reflects executive stature.'},
 {k:'p',c:'Accessories',t:'Custom Crest Recognition Award',a:'4/3',src:'images/accessories-crest.jpg',d:'Beveled optical crystal acrylic, brushed brass detailing & dark walnut plinth with laser engraving.',prop:'Architectural honors for landmark project completions and annual corporate excellence. Engineered to catch ambient light and command shelf presence.'},
@@ -954,20 +959,16 @@ GAL.push(
 {k:'p',c:'Accessories',t:'Luxury Kraft Hand Bag & Shopping Tote',a:'4/5',src:'images/accessories-handbag.jpg',d:'Heavyweight matte kraft paper tote with woven herringbone cotton handles & copper foil logo.',prop:'Walking billboards in commercial and residential districts. Engineered with reinforced cardboard bases to carry heavy presentation dossiers and gifts.'},
 {k:'p',c:'Accessories',t:'Bespoke Architectural Envelopes',a:'4/3',src:'images/accessories-envelope.jpg',d:'C5 luxury textured warm ivory cotton envelope with geometric blind debossed flap & foil calligraphy.',prop:'Creates ceremonial anticipation before an executive proposal or contract is read. Sets a tone of premium formality.'},
 {k:'p',c:'Accessories',t:'Executive Watermarked Letterhead Pad',a:'4/3',src:'images/accessories-letterhead.jpg',d:'A4 luxury textured cotton paper with architectural grid margins and minimalist branding.',prop:'Ensures contracts, official tenders, and correspondence carry the unmistakable weight of authentic craftsmanship.'},
-{k:'p',c:'Accessories',t:'Handcrafted Wooden Corporate Gifts',a:'4/3',src:'images/accessories-wooden-gift.jpg',d:'Solid American black walnut executive desk objects with natural beeswax finish & laser branding.',prop:'Warm, tactile wooden companions that occupy prime real estate on executive desks for decades.'},
-{k:'p',c:'Accessories',t:'Solid Brass Triangular Scale Ruler',a:'16/9',src:'images/accessories-laser-engraved.jpg',d:'Solid brushed brass triangular metric scale ruler laser-etched with architectural divisions & leather slip.',prop:'The definitive emblem of architectural authority. Weighty, permanent, and precision-calibrated for executive sign-offs and masterplan reviews.'},
-{k:'p',c:'Accessories',t:'Executive Leather Contract Dossier',a:'4/3',src:'images/accessories-gift-pack.jpg',d:'Hand-stitched Italian leather folder with magnetic clasp for property sales contracts & deeds.',prop:'Elevates unit closing ceremonies. Provides buyers with a generational heirloom that preserves legal deeds, warranties, and architectural floorplans.'},
-{k:'p',c:'Accessories',t:'Architectural Cast Terrazzo Desk Planter',a:'4/5',src:'images/accessories-bottle.jpg',d:'Sculptural mini planter hand-cast from white architectural terrazzo & marble aggregates.',prop:'Unites the architectural discipline with our Dhanshiri Garden landscape concern. Brings living biophilic greenery to corporate workstations.'},
-{k:'p',c:'Accessories',t:'Architectural Metal Key Digital Vault (USB)',a:'1/1',src:'images/accessories-keyring.jpg',d:'Heavyweight zinc alloy key USB drive holding 4K walkthroughs, CAD files, and digital warranty deeds.',prop:'Delivers permanent digital archives in an indestructible luxury metal keepsake that complements physical handover keys.'},
-{k:'p',c:'Accessories',t:'Ceremonial Groundbreaking Shovel Suite',a:'16/9',src:'images/accessories-vest-helmet.jpg',d:'Polished ceremonial spade with laser-engraved developer brass plaque & velvet display case.',prop:'Commanding centerpiece for groundbreaking milestones, foundation layings, and press conferences, permanently preserved for the developer boardroom.'},
-{k:'p',c:'Accessories',t:'Artisanal Stoneware Ceramic Lounge Mugs',a:'4/3',src:'images/accessories-calendar.jpg',d:'Hand-thrown matte stoneware mugs with raw unglazed exterior & debossed geometric atelier seal.',prop:'Elevates daily studio and boardroom hospitality. Replaces generic corporate mugs with tactile ceramic art that clients and VIP buyers remember.'}
+{k:'p',c:'Accessories',t:'Handcrafted Wooden Corporate Gifts',a:'4/3',src:'images/accessories-wooden-gift.jpg',d:'Solid American black walnut executive desk objects with natural beeswax finish & laser branding.',prop:'Warm, tactile wooden companions that occupy prime real estate on executive desks for decades.'}
 );
 
+function escAttr(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
 var gal=$('gal'),chips=$('chips'),curF='All',list=[],li=0;
 function match(g){return curF==='All'||(curF==='Videos'?g.k==='v':g.c===curF)}
 function tile(g,i){
-  var m=g.yt?'<img loading="lazy" alt="'+g.t+'" src="https://i.ytimg.com/vi/'+g.yt+'/hqdefault.jpg">':'<img loading="lazy" decoding="async" alt="'+g.t+'" src="'+g.src+'">';
-  return '<figure class="gt" style="aspect-ratio:'+g.a+';animation-delay:'+Math.min(i,20)*40+'ms" tabindex="0" role="button" aria-label="Open '+g.t+'" data-i="'+i+'">'+m+(g.k==='v'?'<span class="pb">▶</span>':'')+'<figcaption><span class="gtag">'+g.c+(g.k==='v'?' · Film':'')+'</span><b>'+g.t+'</b>'+(g.d?'<span class="gdesc">'+g.d+'</span>':'')+'</figcaption></figure>'}
+  var ld=i<9?'eager':'lazy',t=escAttr(g.t),
+  m=g.yt?'<img loading="'+ld+'" alt="'+t+'" src="https://i.ytimg.com/vi/'+g.yt+'/hqdefault.jpg">':'<img loading="'+ld+'" alt="'+t+'" src="'+g.src+'">';
+  return '<figure class="gt" style="animation-delay:'+Math.min(i,12)*30+'ms" tabindex="0" role="button" aria-label="Open '+t+'" data-i="'+i+'"><div class="gt-m">'+m+(g.k==='v'?'<span class="pb" aria-hidden="true">▶</span>':'')+'</div><figcaption><span class="gtag">'+g.c+(g.k==='v'?' · Film':'')+'</span><b>'+g.t+'</b>'+(g.d?'<span class="gdesc">'+g.d+'</span>':'')+'</figcaption></figure>'}
 function draw(){list=GAL.filter(match);gal.innerHTML=list.map(tile).join('')}
 ['All','Branding','Accessories','Landscape','Interior','Videos'].forEach(function(n){
   var b=document.createElement('button');b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',n==='All');
@@ -983,15 +984,14 @@ if(location.hash==='#accessories'||location.search.indexOf('cat=Accessories')>-1
 
 /* lightbox + modals */
 var lb=$('lb'),lst=$('lb-st'),lastF=null;
-function show(i){li=(i+list.length)%list.length;var g=list[li];
+function show(i){li=(i+list.length)%list.length;var g=list[li],t=escAttr(g.t);
   if(g.yt){
-    lst.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+g.yt+'?autoplay=1&rel=0" allow="autoplay;encrypted-media;fullscreen" allowfullscreen title="'+g.t+'"></iframe>';
-  }else if(g.embed){
-    lst.innerHTML='<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;max-width:90vw;margin:auto">'+g.embed+(g.fb?'<div style="margin-top:14px"><a href="'+g.fb+'" target="_blank" rel="noopener" class="btn btn-fill" style="font-size:12px;padding:8px 18px">Watch Reel on Facebook ↗</a></div>':'')+'</div>';
+    lst.innerHTML='<iframe class="lb-yt" src="https://www.youtube-nocookie.com/embed/'+g.yt+'?autoplay=1&rel=0" allow="autoplay;encrypted-media;fullscreen" allowfullscreen title="'+t+'"></iframe>';
   }else if(g.fb){
-    lst.innerHTML='<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;max-width:90vw;margin:auto"><iframe src="https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(g.fb)+'&show_text=0" style="border:none;overflow:hidden;width:min(480px,90vw);height:min(70vh,540px);border-radius:12px;background:#000" allow="autoplay;clipboard-write;encrypted-media;picture-in-picture;web-share" allowfullscreen="true" title="'+g.t+'"></iframe><div style="margin-top:14px"><a href="'+g.fb+'" target="_blank" rel="noopener" class="btn btn-fill" style="font-size:12px;padding:8px 18px">Watch Reel on Facebook ↗</a></div></div>';
+    var bg=g.src?' style="background-image:url(\''+escAttr(g.src)+'\')"':'';
+    lst.innerHTML='<div class="lb-fb"><iframe src="https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(g.fb)+'&show_text=0"'+bg+' allow="autoplay;clipboard-write;encrypted-media;picture-in-picture;web-share" allowfullscreen="true" title="'+t+'"></iframe><a href="'+g.fb+'" target="_blank" rel="noopener" class="btn btn-fill" style="font-size:12px;padding:8px 18px">Watch Reel on Facebook ↗</a></div>';
   }else{
-    lst.innerHTML='<img alt="'+g.t+'" src="'+g.src+'">';
+    lst.innerHTML='<img alt="'+t+'" src="'+g.src+'">';
   }
   var cap='<div style="font-size:14px;font-weight:700"><b>'+g.c+'</b> — '+g.t+' <span style="opacity:.6;font-size:12px;font-weight:400">('+(li+1)+'/'+list.length+')</span></div>';
   if(g.d) cap+='<div style="font-size:13px;color:var(--dim);margin-top:4px;font-weight:400;max-width:760px;line-height:1.45">'+g.d+'</div>';
@@ -1002,13 +1002,14 @@ function openLb(i){lastF=document.activeElement;lb.hidden=false;document.body.st
 function closeLb(){lb.hidden=true;lst.innerHTML='';document.body.style.overflow='';if(lastF)lastF.focus()}
 gal.addEventListener('click',function(e){var t=e.target.closest('.gt');if(t)openLb(+t.dataset.i)});
 gal.addEventListener('keydown',function(e){var t=e.target.closest('.gt');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openLb(+t.dataset.i)}});
+lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
 $('lb-x').onclick=closeLb;$('lb-p').onclick=function(){show(li-1)};$('lb-nx').onclick=function(){show(li+1)};
 var tx=0;lb.addEventListener('touchstart',function(e){tx=e.changedTouches[0].clientX},{passive:true});
 lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)show(li+(d<0?1:-1))});
 function modal(m,o){m.hidden=!o;document.body.style.overflow=o?'hidden':'';if(o)m.querySelector('.xb').focus()}
 [$('tcm'),$('fm')].forEach(function(m){
-  m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-close]'))modal(m,false)})});
-$('tc-open').onclick=function(){modal($('tcm'),true)};$('fm-open').onclick=function(){modal($('fm'),true)};
+  if(m)m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-close]'))modal(m,false)})});
+var tco=$('tc-open'),fmo=$('fm-open');if(tco)tco.onclick=function(){modal($('tcm'),true)};if(fmo)fmo.onclick=function(){modal($('fm'),true)};
 addEventListener('keydown',function(e){
   if(e.key==='Escape'){tog(false);if(!lb.hidden)closeLb();[$('tcm'),$('fm')].forEach(function(m){if(!m.hidden)modal(m,false)})}
   if(!lb.hidden){if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1)}});
