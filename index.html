@@ -1093,7 +1093,7 @@ function show(i){li=(i+list.length)%list.length;var g=list[li];
   if(g.yt){
     lst.innerHTML='<iframe class="lb-yt" src="https://www.youtube-nocookie.com/embed/'+g.yt+'?autoplay=1&rel=0" allow="autoplay;encrypted-media;fullscreen" allowfullscreen title="'+t+'"></iframe>';
   }else if(g.fb){
-    var bg=g.src?' style="background-image:url(''+escHtml(g.src)+'')"':'';
+    var bg=g.src?' style="background-image:url(\''+escHtml(g.src)+'\')"':'';
     lst.innerHTML='<div class="lb-fb"><iframe src="https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(g.fb)+'&show_text=0"'+bg+' allow="autoplay;clipboard-write;encrypted-media;picture-in-picture;web-share" allowfullscreen="true" title="'+t+'"></iframe><a href="'+escHtml(g.fb)+'" target="_blank" rel="noopener" class="btn btn-fill" style="font-size:12px;padding:8px 18px">Watch Reel on Facebook ↗</a></div>';
   }else{
     lst.innerHTML='<img alt="'+t+'" src="'+escHtml(g.src)+'">';
