@@ -279,11 +279,21 @@ section.blk{padding-block:82px}
 .cd{display:flex;flex-direction:column;gap:2px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .cd-l{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--pt)}
 .cd a:hover{color:var(--pt)}
-.cf{border:1px solid var(--ink);border-radius:16px;padding:30px;background:#fff}
-.cf-submit{width:100%;margin-top:6px}
-.cf-msg{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:13px;text-align:center;display:none}
-.cf-msg.ok{display:block;background:#EEF9C9;border:1.5px solid #7A9A00;color:#27330A}
-.cf-msg.err{display:block;background:#FFE6DC;border:1.5px solid var(--pop);color:#7A2306}
+.cf{border:1px solid var(--ink);border-radius:16px;padding:clamp(22px,3.2vw,32px);background:#fff}
+.cf-head{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.cf-head h3{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+.cf-head p{font-size:13.5px;color:var(--dim)}
+.fi.invalid,.fs.invalid,.ft.invalid{border-color:#B42318;background:#FEF2F2}
+.cf-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.cf-submit{flex:1;min-width:190px;justify-content:center}
+.cf-note{margin-top:12px;font-size:12px;color:var(--dim);line-height:1.45}
+.cf-msg{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:13.5px;text-align:left;line-height:1.5}
+.cf-msg.ok{background:#EEF6EA;border:1.5px solid #2F6B3A;color:#10260F}
+.cf-msg.err{background:#FEF2F2;border:1.5px solid #B42318;color:#7A1F2B}
+.cf-msg.info{background:var(--bg2);border:1.5px solid var(--pop);color:var(--ink)}
+.cf-done h3{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+.cf-done p{font-size:14px;color:var(--dim);margin-bottom:16px}
+.cf-sum{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;display:grid;gap:5px;margin-bottom:18px}
 footer{border-top:3px solid var(--pop);padding:52px clamp(20px,4vw,56px) 28px;background:var(--bg2)}
 .ft-in{max-width:1180px;margin-inline:auto}
 .ft-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;padding-bottom:32px;border-bottom:1px solid var(--line);margin-bottom:22px}
@@ -761,19 +771,95 @@ html{scroll-behavior:auto}.mq-t,.c-track,.hs.on,.hero-pg i.on::after{animation:n
 <div class="cd"><div class="cd-l">Email</div><a href="mailto:innerloopatelier@gmail.com">innerloopatelier@gmail.com</a> · <a href="mailto:info@innerloopatelier.com">info@innerloopatelier.com</a></div>
 <div class="cd" style="border-bottom:0"><div class="cd-l">Studio</div>Ka-26/1, Rasulbag, Mohakhali, Dhaka 1212</div>
 <a href="https://wa.me/8801759592324?text=Hi!%20I%20want%20to%20brief%20Innerloop%20Atelier%20on%20a%20project." target="_blank" rel="noopener" class="btn" style="margin-top:10px;background:var(--wa);border-color:var(--wa);color:#fff">Chat on WhatsApp →</a></div>
-<div class="r d2"><div class="cf"><form id="cf" novalidate>
-<input type="hidden" name="access_key" value="YOUR_WEB3FORMS_KEY">
-<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
-<input type="hidden" name="subject" value="New Lead — Innerloop Atelier (Website)">
-<div class="row"><div class="fg"><label class="fl" for="f-name">Name *</label><input class="fi" id="f-name" name="name" placeholder="Your full name" required></div>
-<div class="fg"><label class="fl" for="f-phone">Phone *</label><input class="fi" type="tel" id="f-phone" name="phone" placeholder="+88 017..." required></div></div>
-<div class="fg"><label class="fl" for="f-svc">I need *</label><select class="fs" id="f-svc" name="service" required><option value="" disabled selected>Choose a service</option><option>Branding</option><option>Landscaping</option><option>Interior Design</option><option>Not sure yet</option></select></div>
-<div class="fg"><label class="fl" for="f-msg">Brief</label><textarea class="ft" id="f-msg" name="message" placeholder="Tell us what you're building…"></textarea></div>
-<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
-<button type="submit" class="btn btn-fill cf-submit" id="cf-btn">Send it →</button>
-<button type="button" class="btn btn-line" id="cf-wa" style="font-size:13px;padding:12px 18px">Brief via WhatsApp ↗</button>
+<div class="r d2"><div class="cf">
+<div id="cf-wrap">
+<div class="cf-head"><h3>Submit a project brief</h3><p>Standard B2B inquiry form — routed straight to our studio desk.</p></div>
+<form id="cf" action="https://formsubmit.co/innerloopatelier@gmail.com" method="POST" novalidate>
+<input type="hidden" name="_subject" id="cf-subject" value="Project Brief — Innerloop Atelier (Website)">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://innerloopatelier.com/?submitted=1#contact">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+<div class="row">
+<div class="fg"><label class="fl" for="f-name">Full name *</label><input class="fi" id="f-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required></div>
+<div class="fg"><label class="fl" for="f-company">Company / Organization</label><input class="fi" id="f-company" name="company" type="text" autocomplete="organization" placeholder="e.g. Sheltech, Acme Ltd."></div>
 </div>
-<div class="cf-msg" id="cf-msg" role="alert"></div></form></div></div>
+<div class="row">
+<div class="fg"><label class="fl" for="f-email">Work email *</label><input class="fi" id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+<div class="fg"><label class="fl" for="f-phone">Phone / WhatsApp *</label><input class="fi" id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+88 017..." required></div>
+</div>
+<div class="row">
+<div class="fg"><label class="fl" for="f-svc">Service / discipline *</label><select class="fs" id="f-svc" name="service" required>
+<option value="" disabled selected>Select primary scope</option>
+<optgroup label="01 · Brand &amp; Communication">
+<option value="Brand &amp; Communication — Outdoor &amp; Billboards">Outdoor &amp; Billboards</option>
+<option value="Brand &amp; Communication — Project Fencing &amp; Hoardings">Project Fencing &amp; Hoardings</option>
+<option value="Brand &amp; Communication — 3D LED &amp; Architectural Signage">3D LED &amp; Architectural Signage</option>
+<option value="Brand &amp; Communication — Events, Activations &amp; Stalls">Events, Activations &amp; Stalls</option>
+<option value="Brand &amp; Communication — Brand Identity &amp; Guidelines">Brand Identity &amp; Guidelines</option>
+</optgroup>
+<optgroup label="02 · Landscape &amp; Urban Spaces">
+<option value="Landscape — Rooftop / Terrace Garden">Rooftop / Terrace Garden</option>
+<option value="Landscape — Hardscaping &amp; Paving">Hardscaping &amp; Paving</option>
+<option value="Landscape — Urban Courtyard &amp; Corporate Greening">Urban Courtyard &amp; Corporate Greening</option>
+<option value="Landscape — Water Features &amp; Pools">Water Features &amp; Pools</option>
+<option value="Landscape — Dhanshiri Garden Nursery / Maintenance">Dhanshiri Garden Nursery / Maintenance</option>
+</optgroup>
+<optgroup label="03 · Interior Design">
+<option value="Interior — Office Workstations &amp; HQ">Office Workstations &amp; HQ</option>
+<option value="Interior — Residential Interior &amp; Living">Residential Interior &amp; Living</option>
+<option value="Interior — Modern Kitchen">Modern Kitchen</option>
+<option value="Interior — Showroom &amp; Retail">Showroom &amp; Retail</option>
+<option value="Interior — Restaurant &amp; Hospitality">Restaurant &amp; Hospitality</option>
+</optgroup>
+<optgroup label="04 · Innerloop Accessories">
+<option value="Accessories — Handover Key Box Suites">Handover Key Box Suites</option>
+<option value="Accessories — Executive Stationery &amp; Monographs">Executive Stationery &amp; Monographs</option>
+<option value="Accessories — Corporate Gifting &amp; Awards">Corporate Gifting &amp; Awards</option>
+<option value="Accessories — Branded Site &amp; Ceremony Gear">Branded Site &amp; Ceremony Gear</option>
+</optgroup>
+<option value="Multi-Discipline Turnkey Package">Multi-Discipline Turnkey Package</option>
+<option value="Not sure yet — advise me">Not sure yet — advise me</option>
+</select></div>
+<div class="fg"><label class="fl" for="f-loc">Project location</label><input class="fi" id="f-loc" name="location" type="text" placeholder="e.g. Dhanmondi, Gulshan, Uttara"></div>
+</div>
+<div class="row">
+<div class="fg"><label class="fl" for="f-budget">Estimated budget (BDT)</label><select class="fs" id="f-budget" name="budget">
+<option value="">Prefer to discuss</option>
+<option>Under ৳2 Lakh</option>
+<option>৳2–5 Lakh</option>
+<option>৳5–15 Lakh</option>
+<option>৳15–50 Lakh</option>
+<option>৳50 Lakh+</option>
+<option>Formal RFP / Tender</option>
+</select></div>
+<div class="fg"><label class="fl" for="f-time">Target timeline</label><select class="fs" id="f-time" name="timeline">
+<option value="">Flexible / Planning</option>
+<option>Urgent (within 2 weeks)</option>
+<option>1–2 months</option>
+<option>3–6 months</option>
+<option>6+ months</option>
+</select></div>
+</div>
+<div class="fg"><label class="fl" for="f-msg">Project brief / scope *</label><textarea class="ft" id="f-msg" name="message" placeholder="Share site area (sqft/feet), key deliverables, current site status, or link to drawings/BOQ…" required></textarea></div>
+<div class="cf-actions">
+<button type="submit" class="btn btn-fill cf-submit" id="cf-btn">Send project brief →</button>
+<button type="button" class="btn btn-line" id="cf-wa" style="font-size:12px;padding:13px 18px">Send via WhatsApp ↗</button>
+</div>
+<p class="cf-note">Replies within 24 hours (Sun–Thu, GMT+6). Quotations are in BDT and subject to applicable VAT &amp; taxes. Prefer a live call? <a href="#book" style="color:var(--pt);font-weight:700;text-decoration:underline">Book a 30-min slot →</a></p>
+<div class="cf-msg" id="cf-msg" role="alert" hidden></div>
+</form>
+</div>
+<div class="cf-done" id="cf-done" hidden>
+<h3>Project brief received.</h3>
+<p>Thank you. Your brief has been routed to <strong>innerloopatelier@gmail.com</strong> — we’ll respond within 24 hours.</p>
+<div class="cf-sum" id="cf-sum"></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<button type="button" class="btn btn-line" id="cf-again">Send another brief</button>
+<a href="#book" class="btn btn-fill">Book a strategy call →</a>
+</div>
+</div>
+</div></div>
 </div></section>
 </main>
 
@@ -864,30 +950,71 @@ var im=new Image();im.onload=im.onerror=start;im.src=H0[0];setTimeout(start,1800
 /* client logo loop */
 var ct=$('ct');Array.prototype.slice.call(ct.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');var a=k.querySelector('a');if(a)a.setAttribute('tabindex','-1');ct.appendChild(k)});
 
-/* contact form */
-var cf=$('cf'),cfb=$('cf-btn'),cfm=$('cf-msg'),cfwa=$('cf-wa');
-function setMsg(t,m){cfm.className='cf-msg '+t;cfm.innerHTML=m}
+/* contact / project brief form (B2B standard via FormSubmit + WhatsApp) */
+var cf=$('cf'),cfWrap=$('cf-wrap'),cfDone=$('cf-done'),cfSum=$('cf-sum'),cfAgain=$('cf-again'),cfb=$('cf-btn'),cfm=$('cf-msg'),cfwa=$('cf-wa'),cfSubj=$('cf-subject');
+var fName=$('f-name'),fCo=$('f-company'),fEmail=$('f-email'),fPhone=$('f-phone'),fSvc=$('f-svc'),fLoc=$('f-loc'),fBudget=$('f-budget'),fTime=$('f-time'),fMsg=$('f-msg');
+function setMsg(t,m){cfm.className='cf-msg '+t;cfm.innerHTML=m;cfm.hidden=false}
+function clearMsg(){cfm.hidden=true;cfm.innerHTML='';cfm.className='cf-msg'}
+function getBriefFields(){return{name:fName.value.trim(),company:fCo.value.trim(),email:fEmail.value.trim(),phone:fPhone.value.trim(),svc:fSvc.value,loc:fLoc.value.trim(),budget:fBudget.value,time:fTime.value,msg:fMsg.value.trim()}}
 function getWaUrl(){
-  var name=$('f-name').value.trim(),phone=$('f-phone').value.trim(),svc=$('f-svc').value,msg=$('f-msg').value.trim();
-  var text='Hi Innerloop! I want to discuss a project.'+(name?'\n\nName: '+name:'')+(phone?'\nPhone: '+phone:'')+(svc?'\nService: '+svc:'')+(msg?'\nBrief: '+msg:'');
+  var v=getBriefFields();
+  var text='Hi Innerloop Atelier! I want to share a project brief.'+
+    (v.name?'\n\nName: '+v.name:'')+
+    (v.company?'\nCompany: '+v.company:'')+
+    (v.email?'\nEmail: '+v.email:'')+
+    (v.phone?'\nPhone: '+v.phone:'')+
+    (v.svc?'\nService: '+v.svc:'')+
+    (v.loc?'\nLocation: '+v.loc:'')+
+    (v.budget?'\nBudget: '+v.budget:'')+
+    (v.time?'\nTimeline: '+v.time:'')+
+    (v.msg?'\nBrief: '+v.msg:'');
   return 'https://wa.me/8801759592324?text='+encodeURIComponent(text);
 }
 if(cfwa){cfwa.onclick=function(){window.open(getWaUrl(),'_blank','noopener')}}
-cf.addEventListener('submit',async function(e){
-  e.preventDefault();
-  var name=$('f-name').value.trim(),phone=$('f-phone').value.trim(),svc=$('f-svc').value,msg=$('f-msg').value.trim();
-  if(!name||!phone||!svc){setMsg('err','Fill in name, phone and service.');return}
-  var key=cf.querySelector('[name="access_key"]').value;
-  if(!key||key==='YOUR_WEB3FORMS_KEY'){
-    var waUrl=getWaUrl();
-    location.href='mailto:innerloopatelier@gmail.com?subject='+encodeURIComponent('Project Brief — '+svc)+'&body='+encodeURIComponent('Name: '+name+'\nPhone: '+phone+'\nService: '+svc+'\nMessage: '+(msg||'—'));
-    setMsg('ok','Opening email app… Or <a href="'+waUrl+'" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">Send directly on WhatsApp ↗</a>');return}
-  cfb.disabled=true;cfb.textContent='Sending…';
-  try{var r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:new FormData(cf)});
-    if((await r.json()).success){setMsg('ok','Got it! We\'ll reach out within 24 hours.');cf.reset()}else throw 0}
-  catch(x){setMsg('err','Couldn\'t send — <a href="'+getWaUrl()+'" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">Chat on WhatsApp instead ↗</a>')}
-  finally{cfb.disabled=false;cfb.textContent='Send it →'}
+[fName,fEmail,fPhone,fSvc,fMsg].forEach(function(el){
+  el.addEventListener('input',function(){el.classList.remove('invalid');el.removeAttribute('aria-invalid')});
+  el.addEventListener('change',function(){el.classList.remove('invalid');el.removeAttribute('aria-invalid')});
 });
+if(new URLSearchParams(location.search).get('submitted')==='1'){
+  cfWrap.hidden=true;cfSum.innerHTML='<div><strong>Routed to:</strong> innerloopatelier@gmail.com</div>';cfDone.hidden=false;
+  history.replaceState(null,'',location.pathname+'#contact');
+}
+cf.addEventListener('submit',async function(e){
+  e.preventDefault();clearMsg();
+  var v=getBriefFields(),bad=[];
+  function markBad(el,label){el.classList.add('invalid');el.setAttribute('aria-invalid','true');bad.push(label)}
+  if(!v.name)markBad(fName,'Full name');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email))markBad(fEmail,'Valid work email');
+  if(!v.phone||v.phone.replace(/\D/g,'').length<7)markBad(fPhone,'Valid phone number');
+  if(!v.svc)markBad(fSvc,'Service / discipline');
+  if(!v.msg)markBad(fMsg,'Project brief');
+  if(bad.length){setMsg('err','Please complete: <strong>'+bad.join(', ')+'</strong>.');return}
+  cfSubj.value='Project Brief: '+v.svc+' — '+(v.company||v.name);
+  cfb.disabled=true;cfb.textContent='Sending…';
+  try{
+    var r=await fetch('https://formsubmit.co/ajax/innerloopatelier@gmail.com',{method:'POST',headers:{Accept:'application/json'},body:new FormData(cf)});
+    var data={};try{data=await r.json()}catch(_){}
+    if(r.ok&&(data.success===true||data.success==='true')){
+      cfSum.innerHTML=
+        '<div><strong>Name:</strong> '+escHtml(v.name)+(v.company?' · '+escHtml(v.company):'')+'</div>'+
+        '<div><strong>Contact:</strong> '+escHtml(v.email)+' · '+escHtml(v.phone)+'</div>'+
+        '<div><strong>Scope:</strong> '+escHtml(v.svc)+(v.loc?' ('+escHtml(v.loc)+')':'')+'</div>'+
+        (v.budget||v.time?'<div><strong>Plan:</strong> '+escHtml([v.budget,v.time].filter(Boolean).join(' · '))+'</div>':'');
+      cfWrap.hidden=true;cfDone.hidden=false;cf.reset();return;
+    }
+    var m=(data&&data.message)?String(data.message):'';
+    if(/activat|confirm/i.test(m)){
+      setMsg('info','First-time FormSubmit activation is required for innerloopatelier@gmail.com. <button type="button" id="cf-native" style="text-decoration:underline;font-weight:700">Send directly →</button> or <a href="'+getWaUrl()+'" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">WhatsApp ↗</a>');
+      var nb=$('cf-native');if(nb)nb.onclick=function(){cf.submit()};
+    }else throw new Error(m||'Request failed');
+  }catch(_){
+    var mailto='mailto:innerloopatelier@gmail.com?subject='+encodeURIComponent(cfSubj.value)+'&body='+encodeURIComponent(
+      'Name: '+v.name+(v.company?'\nCompany: '+v.company:'')+'\nEmail: '+v.email+'\nPhone: '+v.phone+'\nService: '+v.svc+
+      (v.loc?'\nLocation: '+v.loc:'')+(v.budget?'\nBudget: '+v.budget:'')+(v.time?'\nTimeline: '+v.time:'')+'\n\nBrief:\n'+v.msg);
+    setMsg('err','Couldn’t submit right now. <a href="'+getWaUrl()+'" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">Send via WhatsApp ↗</a> or <a href="'+mailto+'" style="text-decoration:underline;font-weight:700">open Email app</a>.');
+  }finally{cfb.disabled=false;cfb.textContent='Send project brief →'}
+});
+if(cfAgain){cfAgain.onclick=function(){cfDone.hidden=true;cfWrap.hidden=false;clearMsg();fName.focus()}}
 
 /* views: home / portfolio */
 var home=$('home'),pfv=$('portfolio');
